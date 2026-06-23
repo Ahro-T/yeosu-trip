@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여수 가족여행 🏖️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    line-height: 1.6;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 50%, #14b8a6 100%);
+    color: #fff;
+    text-align: center;
+    padding: 64px 20px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+    animation: shimmer 15s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(5%, 5%); }
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hero .sub {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-weight: 300;
+    position: relative;
+  }
+  .hero .date-badge {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 24px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+  }
+  .container { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+  .section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .section h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section h2 .icon { font-size: 1.4rem; }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .info-item {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .info-item .label { font-size: 0.78rem; color: #64748b; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+  .info-item .value { font-size: 1.05rem; font-weight: 600; margin-top: 2px; }
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .day-header .day-label {
+    background: #0ea5e9;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 100px;
+  }
+  .day-header .day-label.thu { background: #14b8a6; }
+  .day-header h3 { font-size: 1.1rem; font-weight: 700; }
+  .day-header .date { font-size: 0.85rem; color: #64748b; font-weight: 400; }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    background: #e2e8f0;
+  }
+  .timeline-item {
+    position: relative;
+    padding: 10px 0 10px 16px;
+    border-bottom: 1px dashed #f1f5f9;
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 16px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #0ea5e9;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #0ea5e9;
+  }
+  .timeline-item.free::before { background: #94a3b8; box-shadow: 0 0 0 2px #94a3b8; }
+  .timeline-item.money::before { background: #f59e0b; box-shadow: 0 0 0 2px #f59e0b; }
+  .timeline-item.bus::before { background: #6366f1; box-shadow: 0 0 0 2px #6366f1; }
+  .timeline-item.hotel::before { background: #ec4899; box-shadow: 0 0 0 2px #ec4899; }
+  .timeline-item.food::before { background: #ef4444; box-shadow: 0 0 0 2px #ef4444; }
+  .timeline-item .time { font-size: 0.78rem; color: #64748b; font-weight: 500; }
+  .timeline-item .title { font-size: 0.95rem; font-weight: 600; margin-top: 1px; }
+  .timeline-item .desc { font-size: 0.85rem; color: #64748b; margin-top: 2px; }
+  .timeline-item .cost {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 10px;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .budget-table tr { border-bottom: 1px solid #f1f5f9; }
+  .budget-table tr:last-child { border-bottom: none; }
+  .budget-table td {
+    padding: 10px 0;
+    font-size: 0.92rem;
+  }
+  .budget-table td:last-child {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .budget-table tr.total td {
+    font-weight: 800;
+    font-size: 1.05rem;
+    border-top: 2px solid #1e293b;
+    padding-top: 12px;
+    color: #0ea5e9;
+  }
+  .checklist { list-style: none; }
+  .checklist li {
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #0ea5e9;
+    flex-shrink: 0;
+  }
+  .checklist li .item-title { font-weight: 500; font-size: 0.92rem; }
+  .checklist li .item-desc { font-size: 0.82rem; color: #64748b; }
+  .checklist li .item-link {
+    margin-left: auto;
+    font-size: 0.78rem;
+    color: #0ea5e9;
+    text-decoration: none;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .checklist li .item-link:hover { text-decoration: underline; }
+  .checklist li.optional { opacity: 0.6; }
+  .footer {
+    text-align: center;
+    padding: 32px 20px;
+    color: #94a3b8;
+    font-size: 0.82rem;
+  }
+  .footer .emoji { font-size: 1.5rem; margin-bottom: 8px; }
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: 6px;
+  }
+  .tag-blue { background: #dbeafe; color: #1d4ed8; }
+  .tag-green { background: #d1fae5; color: #065f46; }
+  .tag-yellow { background: #fef3c7; color: #92400e; }
+  .summary-box {
+    background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%);
+    border: 1px solid #bae6fd;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 20px;
+    text-align: center;
+  }
+  .summary-box .big-number {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #0ea5e9;
+  }
+  .summary-box .big-label {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 2px;
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .section { padding: 20px; }
+    .info-grid { grid-template-columns: 1fr 1fr; }
+    .summary-box .big-number { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>여수 가족여행</h1>
+  <div class="sub">🏖️ 4인 가족 1박 2일</div>
+  <div class="date-badge">📅 2026.07.08 (수) → 07.09 (목)</div>
+</div>
+
+<div class="container">
+
+  <!-- 기본 정보 -->
+  <div class="section">
+    <h2><span class="icon">📋</span> 여행 정보</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="label">출발</div>
+        <div class="value">광주유스퀘어</div>
+      </div>
+      <div class="info-item">
+        <div class="label">도착</div>
+        <div class="value">여수종합터미널</div>
+      </div>
+      <div class="info-item">
+        <div class="label">교통</div>
+        <div class="value">시외버스 우등 🚌</div>
+      </div>
+      <div class="info-item">
+        <div class="label">숙소</div>
+        <div class="value">카멜리아 호텔 🏨</div>
+      </div>
+      <div class="info-item">
+        <div class="label">인원</div>
+        <div class="value">4인 (가족)</div>
+      </div>
+      <div class="info-item">
+        <div class="label">예산</div>
+        <div class="value">~323,000원 💰</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1일차 -->
+  <div class="section">
+    <div class="day-header">
+      <span class="day-label">1일차</span>
+      <h3>7월 8일 (수)</h3>
+      <span class="date">광주 → 여수</span>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item bus">
+        <div class="time">08:30 → 10:10</div>
+        <div class="title">🚌 광주 → 여수 (우등버스)</div>
+        <div class="desc">광주유스퀘어 출발, 여수터미널 도착</div>
+        <div class="cost">67,200원</div>
+      </div>
+      <div class="timeline-item free">
+        <div class="time">10:30 → 12:00</div>
+        <div class="title">🌊 오동도 산책</div>
+        <div class="desc">무료, 신선한 바다 공기 마시며 산책</div>
+      </div>
+      <div class="timeline-item food">
+        <div class="time">12:00 → 13:30</div>
+        <div class="title">🍚 점심 — 로타리식당 게장백반</div>
+        <div class="desc">여수 대표 가성비 맛집, 12,000원/인</div>
+        <div class="cost">48,000원</div>
+      </div>
+      <div class="timeline-item hotel">
+        <div class="time">13:30 ~</div>
+        <div class="title">🏨 카멜리아 호텔 체크인</div>
+        <div class="desc">짐 보관 후 입실 (정식 체크인 16:00)</div>
+        <div class="cost">58,000원</div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">14:30 → 17:00</div>
+        <div class="title">🎡 자유시간</div>
+        <div class="desc">아쿠아플라넷 (31,000원/인, 선택) or 숙소 휴식</div>
+      </div>
+      <div class="timeline-item food">
+        <div class="time">18:30 → 20:00</div>
+        <div class="title">🍤 저녁 — 낭만포차 거리</div>
+        <div class="desc">여수밤바다 분위기, 해물삼합 등</div>
+        <div class="cost">~40,000원</div>
+      </div>
+      <div class="timeline-item free">
+        <div class="time">20:00 → 21:00</div>
+        <div class="title">🌙 하멜등대 야경 산책</div>
+        <div class="desc">여수 밤바다 야경 감상</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2일차 -->
+  <div class="section">
+    <div class="day-header">
+      <span class="day-label thu">2일차</span>
+      <h3>7월 9일 (목)</h3>
+      <span class="date">여수 → 광주</span>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time">09:00</div>
+        <div class="title">🏨 체크아웃</div>
+      </div>
+      <div class="timeline-item food">
+        <div class="time">09:00 → 10:00</div>
+        <div class="title">🥐 아침 — 여수당</div>
+        <div class="desc">쑥아이스크림 3,000원 + 바게트버거 4,000원</div>
+        <div class="cost">~16,000원</div>
+      </div>
+      <div class="timeline-item money">
+        <div class="time">10:00 → 12:00</div>
+        <div class="title">🚡 여수 해상 케이블카 ⭐4.7</div>
+        <div class="desc">일반캐빈 왕복, 여수 바다를 한눈에</div>
+        <div class="cost">32,000원</div>
+      </div>
+      <div class="timeline-item food">
+        <div class="time">12:00 → 13:30</div>
+        <div class="title">🍚 점심 — 순이네밥상 갈치조림정식</div>
+        <div class="desc">15,000원/인, 든든한 한 끼</div>
+        <div class="cost">60,000원</div>
+      </div>
+      <div class="timeline-item free">
+        <div class="time">13:30 → 16:30</div>
+        <div class="title">🌳 돌산공원 & 이순신광장</div>
+        <div class="desc">자유시간, 사진 찍고 여유롭게</div>
+      </div>
+      <div class="timeline-item bus">
+        <div class="time">18:00 → 19:53</div>
+        <div class="title">🚌 여수 → 광주 (우등버스)</div>
+        <div class="desc">여수터미널 출발, 광주유스퀘어 도착</div>
+        <div class="cost">67,200원</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 예산 -->
+  <div class="section">
+    <h2><span class="icon">💰</span> 예산</h2>
+    <table class="budget-table">
+      <tr><td>🚌 광주↔여수 버스 (왕복 ×4)</td><td>134,400원</td></tr>
+      <tr><td>🏨 카멜리아 호텔 1박</td><td>58,000원</td></tr>
+      <tr><td>🍽️ 식비 (점심2 + 저녁 + 아침)</td><td>~100,000원</td></tr>
+      <tr><td>🚡 해상케이블카 (왕복 ×4)</td><td>32,000원</td></tr>
+      <tr class="total"><td>총 예상</td><td>~324,400원</td></tr>
+    </table>
+  </div>
+
+  <!-- 체크리스트 -->
+  <div class="section">
+    <h2><span class="icon">✅</span> 예약 체크리스트</h2>
+    <ul class="checklist">
+      <li>
+        <input type="checkbox" id="chk1">
+        <div>
+          <div class="item-title">🚌 광주→여수 버스 (08:30 우등 ×4)</div>
+          <div class="item-desc">티머니 txbus.t-money.co.kr</div>
+        </div>
+        <a class="item-link" href="https://txbus.t-money.co.kr" target="_blank">예매하기 →</a>
+      </li>
+      <li>
+        <input type="checkbox" id="chk2">
+        <div>
+          <div class="item-title">🏨 여수 카멜리아 호텔 예약</div>
+          <div class="item-desc">58,000원 / 1박</div>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" id="chk3">
+        <div>
+          <div class="item-title">🚌 여수→광주 버스 (18:00 우등 ×4)</div>
+          <div class="item-desc">티머니 txbus.t-money.co.kr</div>
+        </div>
+        <a class="item-link" href="https://txbus.t-money.co.kr" target="_blank">예매하기 →</a>
+      </li>
+      <li>
+        <input type="checkbox" id="chk4">
+        <div>
+          <div class="item-title">🚡 여수 해상케이블카 예약</div>
+          <div class="item-desc">8,000원/인, 마이리얼트립</div>
+        </div>
+        <a class="item-link" href="https://experiences.myrealtrip.com/products/6114842" target="_blank">예약하기 →</a>
+      </li>
+      <li class="optional">
+        <input type="checkbox" id="chk5">
+        <div>
+          <div class="item-title">🐠 아쿠아플라넷 여수 <span class="tag tag-yellow">선택</span></div>
+          <div class="item-desc">31,000원/인, 예산 남으면 추가</div>
+        </div>
+        <a class="item-link" href="https://experiences.myrealtrip.com/products/6117331" target="_blank">보기 →</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 요약 -->
+  <div class="summary-box">
+    <div class="big-number">🏖️ ~323,000원</div>
+    <div class="big-label">4인 가족 여수 1박 2일 예상 경비</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="emoji">🌊</div>
+  즐거운 여수 여행 되세요! 🎉
+</div>
+
+</body>
+</html>
